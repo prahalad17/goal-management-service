@@ -1,0 +1,42 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      APP_PROFILE: local
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-base}
+      DB_USERNAME: ${DB_USERNAME:-base}
+      DB_PASSWORD: ${DB_PASSWORD:-base}
+      OAUTH2_ISSUER_URI: ${OAUTH2_ISSUER_URI:-}
+      OAUTH2_AUDIENCES: ${OAUTH2_AUDIENCES:-}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-base}
+      POSTGRES_USER: ${DB_USERNAME:-base}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-base}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-base} -d ${DB_NAME:-base}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
