@@ -22,7 +22,7 @@
             <appender-ref ref="CONSOLE"/>
         </root>
 
-        <logger name="com.base" level="DEBUG"/>
+        <logger name="com.lifetrack.gms" level="DEBUG"/>
     </springProfile>
 
     <!-- Development Profile -->
@@ -31,7 +31,7 @@
             <appender-ref ref="CONSOLE"/>
         </root>
 
-        <logger name="com.base" level="DEBUG"/>
+        <logger name="com.lifetrack.gms" level="DEBUG"/>
     </springProfile>
 
     <!-- Production Profile -->
@@ -40,7 +40,7 @@
             <appender-ref ref="CONSOLE"/>
         </root>
 
-        <logger name="com.base" level="INFO"/>
+        <logger name="com.lifetrack.gms" level="INFO"/>
     </springProfile>
 
     <springProfile name="test">

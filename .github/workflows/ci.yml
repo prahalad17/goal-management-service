@@ -20,7 +20,7 @@ jobs:
       - name: Verify
         run: bash ./mvnw --batch-mode --no-transfer-progress verify
       - name: Build container image
-        run: docker build --tag lifetrack/ms-base:ci .
+        run: docker build --tag lifetrack/goal-management-service:ci .
 
   dependency-review:
     if: github.event_name == 'pull_request'

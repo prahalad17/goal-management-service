@@ -10,11 +10,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.base</groupId>
-    <artifactId>base</artifactId>
+    <groupId>com.lifetrack</groupId>
+    <artifactId>goal-management-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>base</name>
-    <description>Reusable base Spring Boot service for microservice projects</description>
+    <name>goal-management-service</name>
+    <description>Goal Management System V1 microservice</description>
 
     <properties>
         <java.version>25</java.version>
@@ -119,6 +119,11 @@
         <dependency>
            <groupId>org.springframework.boot</groupId>
            <artifactId>spring-boot-starter-test</artifactId>
+           <scope>test</scope>
+        </dependency>
+        <dependency>
+           <groupId>org.springframework.boot</groupId>
+           <artifactId>spring-boot-webmvc-test</artifactId>
            <scope>test</scope>
         </dependency>
     </dependencies>

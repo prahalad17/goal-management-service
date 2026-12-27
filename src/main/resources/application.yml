@@ -1,6 +1,6 @@
 spring:
   application:
-    name: base
+    name: goal-management-service
   jpa:
     open-in-view: false
   lifecycle:

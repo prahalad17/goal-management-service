@@ -4,9 +4,9 @@ spring:
       on-profile: dev
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:base}
-    username: ${DB_USERNAME:base}
-    password: ${DB_PASSWORD:base}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:goal_management}
+    username: ${DB_USERNAME:goal_management}
+    password: ${DB_PASSWORD:goal_management}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -21,6 +21,6 @@ spring:
 logging:
   level:
     root: INFO
-    com.base: DEBUG
+    com.lifetrack.gms: DEBUG
     org.hibernate.SQL: INFO
 

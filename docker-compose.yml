@@ -1,15 +1,16 @@
 services:
-  app:
+  goal-management-service:
     build: .
     ports:
       - "8080:8080"
     environment:
       APP_PROFILE: local
+      LOCAL_USER_ID: ${LOCAL_USER_ID:-local-development-user}
       DB_HOST: postgres
       DB_PORT: 5432
-      DB_NAME: ${DB_NAME:-base}
-      DB_USERNAME: ${DB_USERNAME:-base}
-      DB_PASSWORD: ${DB_PASSWORD:-base}
+      DB_NAME: ${DB_NAME:-goal_management}
+      DB_USERNAME: ${DB_USERNAME:-goal_management}
+      DB_PASSWORD: ${DB_PASSWORD:-goal_management}
       OAUTH2_ISSUER_URI: ${OAUTH2_ISSUER_URI:-}
       OAUTH2_AUDIENCES: ${OAUTH2_AUDIENCES:-}
       KEYCLOAK_CLIENT_ID: ${KEYCLOAK_CLIENT_ID:-}
@@ -25,11 +26,11 @@ services:
     image: postgres:17-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-base}
-      POSTGRES_USER: ${DB_USERNAME:-base}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-base}
+      POSTGRES_DB: ${DB_NAME:-goal_management}
+      POSTGRES_USER: ${DB_USERNAME:-goal_management}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-goal_management}
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-base} -d ${DB_NAME:-base}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-goal_management} -d ${DB_NAME:-goal_management}"]
       interval: 5s
       timeout: 3s
       retries: 20
