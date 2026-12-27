@@ -1,0 +1,3 @@
+# Error handling
+
+MVC and Spring Security errors use `application/problem+json`. The contract includes `type`, `title`, `status`, RFC 9457 `detail`, `message`, stable application `code`, UTC `timestamp`, and `requestId`; validation may include `fieldErrors`. Codes include `VALIDATION_FAILED`, `MALFORMED_REQUEST`, `INVALID_PARAMETER`, `RESOURCE_NOT_FOUND`, `BUSINESS_RULE_VIOLATION`, `DATA_CONFLICT`, `UNAUTHENTICATED`, `FORBIDDEN`, and `INTERNAL_ERROR`. Keep codes stable as client contracts. Messages are safe and must not contain SQL, stack traces, secret values, or implementation details. Unexpected exceptions are logged by category and return a generic 500. Security 401 responses include `WWW-Authenticate: Bearer`.

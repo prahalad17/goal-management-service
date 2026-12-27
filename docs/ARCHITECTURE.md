@@ -1,0 +1,7 @@
+# Architecture
+
+MS Base is one independently deployable Spring Boot application template. It contains no domain tables, controllers, or cross-service database access. A service owns its domain, API, transactions, migrations, and database. Shared behavior stays in the existing `config`, `security`, `common`, `exception`, `entity`, and `util` packages until reuse justifies a stable library.
+
+Request flow: servlet request ID filter → stateless Spring Security resource server → versioned service controller → application service (transaction and authorization) → service-owned repository → PostgreSQL. Outbound service calls use documented REST APIs and caller/service credentials; never connect to another service's database. No registry, broker, gateway, or circuit-breaker dependency is included.
+
+The current package root is `com.base`. Derived services rename it and Maven coordinates. Keep feature code in the responsibility-based packages documented in the root README: controllers in `controller`, business contracts in `service`, implementations in `service.impl`, domain entities in `entity`, and persistence access in `repository`. Add feature subpackages (such as `controller.customer` and `service.impl.customer`) as the service grows. The checked-in empty package placeholders keep the starter layout consistent across derived services; remove a placeholder only when intentionally changing that service's structure.

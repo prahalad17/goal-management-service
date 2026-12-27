@@ -1,0 +1,3 @@
+# Service-to-service communication
+
+Use documented, versioned REST APIs. Configure outbound clients with explicit connect/read timeouts and propagate request/correlation IDs. Use OAuth2 client credentials for service identity when the deployment's Keycloak client policy supports it; do not forward a user's bearer token by default. Retry only idempotent operations and only for bounded transient failures; do not retry arbitrary POSTs. Add circuit breaking only after a demonstrated need and a defined fallback. Propagate safe downstream status/error context without exposing internals. Services own separate PostgreSQL databases and must never query another service's schema.

@@ -1,0 +1,3 @@
+# Testing standards
+
+Use unit tests for pure policy/conversion/error logic. Use Spring Security test support for bearer authentication/authorization behavior. Use PostgreSQL Testcontainers for migration, repository, auditing, and optimistic-lock integration tests; H2 is only a fast test context database and is not production parity. Assert status and stable error codes, not incidental message wording. Test user-owned access with two identities and repository predicates in each derived service. Run `./mvnw --batch-mode verify`; CI runs the same lifecycle. A test that depends on Docker must report an explicit skip when Docker is unavailable, never be described as passed.
